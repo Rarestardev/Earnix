@@ -58,4 +58,5 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
 
     implementation("androidx.navigation:navigation-compose:2.9.5")
+    implementation("androidx.compose.material3:material3:1.4.0")
 }

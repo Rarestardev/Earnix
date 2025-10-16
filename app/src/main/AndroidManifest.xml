@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".application.EarnixApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -12,8 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Earnix">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.theme.activities.SplashActivity"
             android:exported="true"
+            android:label="@string/title_activity_splash"
             android:theme="@style/Theme.Earnix">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -21,6 +23,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.theme.activities.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Earnix" />
     </application>
 
 </manifest>

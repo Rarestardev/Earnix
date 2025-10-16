@@ -1,4 +1,4 @@
-package com.rarestardev.earnix
+package com.rarestardev.earnix.ui.theme.activities
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -20,7 +20,6 @@ import com.rarestardev.earnix.ui.theme.EarnixTheme
  * start time = 2025 / 10 / 16
  *
  * powered by clean arch
- *
  */
 
 class MainActivity : ComponentActivity() {
@@ -51,7 +50,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    EarnixTheme {
+    _root_ide_package_.com.rarestardev.earnix.ui.theme.EarnixTheme {
         Greeting("Android")
     }
 }
