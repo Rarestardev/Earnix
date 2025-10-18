@@ -13,6 +13,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Earnix">
         <activity
+            android:name=".ui.theme.activities.SignInActivity"
+            android:exported="false"
+            android:label="@string/title_activity_sign_in"
+            android:theme="@style/Theme.Earnix" />
+        <activity
+            android:name=".ui.theme.activities.SignUpActivity"
+            android:exported="false"
+            android:label="@string/title_activity_sign_up"
+            android:theme="@style/Theme.Earnix" />
+        <activity
             android:name=".ui.theme.activities.SplashActivity"
             android:exported="true"
             android:label="@string/title_activity_splash"
