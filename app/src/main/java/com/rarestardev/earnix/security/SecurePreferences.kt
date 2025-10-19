@@ -8,7 +8,7 @@ import androidx.core.content.edit
 /**
  * ┌────────────────────────────────────────────┐
  * │ Developer: RareStar.dev                    │
- * │ App: Earnix | Productivity Redefined      │
+ * │ App: Earnix | Productivity Redefined       │
  * │ GitHub: github.com/Rarestardev             │
  * └────────────────────────────────────────────┘
  */
@@ -16,8 +16,9 @@ class SecurePreferences (context: Context) {
 
     companion object {
         private const val SECURE_PREF_NAME = "User Data"
-        private const val SECURE_PREF_KEY_USERNAME = "User Token"
-        private const val SECURE_PREF_KEY_TOKEN = "User Token"
+        private const val SECURE_PREF_KEY_USERNAME = "User Name"
+        private const val SECURE_PREF_KEY_EMAIL = "User Email"
+        private const val SECURE_PREF_KEY_INVITATION = "User Invitation"
     }
 
     private val masterKey = MasterKey.Builder(context)
@@ -32,16 +33,20 @@ class SecurePreferences (context: Context) {
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
     )
 
-    fun saveToken(token: String) {
-        sharedPreferences.edit { putString(SECURE_PREF_KEY_TOKEN, token) }
+    fun saveEmail(email: String) {
+        sharedPreferences.edit { putString(SECURE_PREF_KEY_EMAIL, email) }
     }
 
-    fun getToken(): String? {
-        return sharedPreferences.getString(SECURE_PREF_KEY_TOKEN, null)
+    fun getEmail(): String? {
+        return sharedPreferences.getString(SECURE_PREF_KEY_EMAIL, null)
     }
 
-    fun clearToken() {
-        sharedPreferences.edit { remove(SECURE_PREF_KEY_TOKEN) }
+    fun saveInvitation(code: String) {
+        sharedPreferences.edit { putString(SECURE_PREF_KEY_INVITATION, code) }
+    }
+
+    fun getInvitation() : String? {
+        return sharedPreferences.getString(SECURE_PREF_KEY_INVITATION, null)
     }
 
     fun saveUsername(username: String) {

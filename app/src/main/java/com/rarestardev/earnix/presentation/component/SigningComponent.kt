@@ -10,8 +10,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import com.rarestardev.earnix.R
 import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -35,7 +37,7 @@ import com.rarestardev.earnix.ui.theme.EarnixTheme
 /**
  * ┌────────────────────────────────────────────┐
  * │ Developer: RareStar.dev                    │
- * │ App: Taskora | Productivity Redefined      │
+ * │ App: Earnix | Productivity Redefined       │
  * │ GitHub: github.com/Rarestardev             │
  * └────────────────────────────────────────────┘
  */
@@ -54,6 +56,60 @@ private fun PasswordTextFieldPreview() {
     EarnixTheme {
         passwordTextField()
     }
+}
+
+@Preview
+@Composable
+private fun RefTextFieldPreview() {
+    EarnixTheme {
+        inviteFriendTextField()
+    }
+}
+
+@Preview
+@Composable
+private fun UsernameTextFieldPreview() {
+    EarnixTheme {
+        usernameTextField()
+    }
+}
+
+@Composable
+fun usernameTextField(): String {
+    var usernameState by remember { mutableStateOf("") }
+    var isErrorUsername by remember { mutableStateOf(false) }
+
+    OutlinedTextField(
+        value = usernameState,
+        onValueChange = {
+            usernameState = it
+            isErrorUsername = it.length < 8
+        },
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = TextFieldDefaults.colors(
+            cursorColor = MaterialTheme.colorScheme.onPrimary,
+            unfocusedContainerColor = Color.Transparent,
+            focusedContainerColor = Color.Transparent
+        ),
+        leadingIcon = { UsernameTextFieldLeadingIcon() },
+        singleLine = true,
+        isError = isErrorUsername,
+        maxLines = 1,
+        label = { UsernameTextFieldLabel() },
+        textStyle = MaterialTheme.typography.bodyMedium,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+    )
+
+    if (isErrorUsername) {
+        Text(
+            text = stringResource(R.string.username_invalid),
+            color = Color.Red,
+            style = MaterialTheme.typography.bodyMedium
+        )
+    }
+
+    return if (!isErrorUsername) usernameState else ""
 }
 
 @Composable
@@ -95,6 +151,33 @@ fun emailTextField(): String {
 }
 
 @Composable
+fun inviteFriendTextField(): String {
+    var refState by remember { mutableStateOf("") }
+
+    OutlinedTextField(
+        value = refState,
+        onValueChange = {
+            refState = it
+        },
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = TextFieldDefaults.colors(
+            cursorColor = MaterialTheme.colorScheme.onPrimary,
+            unfocusedContainerColor = Color.Transparent,
+            focusedContainerColor = Color.Transparent
+        ),
+        leadingIcon = { RefTextFieldLeadingIcon() },
+        singleLine = true,
+        maxLines = 1,
+        label = { RefTextFieldLabel() },
+        textStyle = MaterialTheme.typography.bodyMedium,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
+    )
+
+    return refState.ifEmpty { "" }
+}
+
+@Composable
 fun passwordTextField(): String {
     var passwordState by remember { mutableStateOf("") }
     var isErrorPassword by remember { mutableStateOf(false) }
@@ -105,7 +188,9 @@ fun passwordTextField(): String {
             passwordState = it
             isErrorPassword = it.length < 8
         },
-        modifier = Modifier.fillMaxWidth().imePadding(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .imePadding(),
         shape = MaterialTheme.shapes.medium,
         colors = TextFieldDefaults.colors(
             cursorColor = MaterialTheme.colorScheme.onPrimary,
@@ -164,6 +249,44 @@ private fun PasswordTextFieldLeadingIcon() {
 private fun PasswordTextFieldLabel() {
     Text(
         text = stringResource(R.string.password),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.padding(4.dp)
+    )
+}
+
+@Composable
+private fun RefTextFieldLeadingIcon() {
+    Icon(
+        imageVector = Icons.Default.Person,
+        contentDescription = "Invitation",
+        tint = MaterialTheme.colorScheme.onSurface
+    )
+}
+
+@Composable
+private fun RefTextFieldLabel() {
+    Text(
+        text = stringResource(R.string.invitation_code),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.padding(4.dp)
+    )
+}
+
+@Composable
+private fun UsernameTextFieldLeadingIcon() {
+    Icon(
+        imageVector = Icons.Default.AccountCircle,
+        contentDescription = "Username",
+        tint = MaterialTheme.colorScheme.onSurface
+    )
+}
+
+@Composable
+private fun UsernameTextFieldLabel() {
+    Text(
+        text = stringResource(R.string.username),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.padding(4.dp)

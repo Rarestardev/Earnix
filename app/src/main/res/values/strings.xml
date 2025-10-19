@@ -9,4 +9,9 @@
     <string name="email_is_invalid">Email is invalid!</string>
     <string name="wrong_password">Password must be more than 8 characters.</string>
     <string name="password">Password</string>
+    <string name="welcome_to_earnix">Welcome to earnix</string>
+    <string name="please_fill_the_fields">Please fill the fields!</string>
+    <string name="invitation_code">Invitation code</string>
+    <string name="username">Username</string>
+    <string name="username_invalid">Username must be more than 8 characters.</string>
 </resources>

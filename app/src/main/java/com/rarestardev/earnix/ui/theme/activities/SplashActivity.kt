@@ -61,12 +61,12 @@ private fun SplashScreen() {
     val context = LocalContext.current
     val securePreferences = SecurePreferences(context)
     val getUser by remember { mutableStateOf(securePreferences.getUsername()) }
-    val getToken by remember { mutableStateOf(securePreferences.getToken()) }
+    val getEmail by remember { mutableStateOf(securePreferences.getEmail()) }
     var intent: Intent
 
     LaunchedEffect(Unit) {
 
-        if (getUser == null || getToken == null) {
+        if (getUser == null || getEmail == null) {
             delay(2500)
             intent = Intent(context, SignUpActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
