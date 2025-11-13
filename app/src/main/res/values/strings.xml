@@ -14,4 +14,15 @@
     <string name="invitation_code">Invitation code</string>
     <string name="username">Username</string>
     <string name="username_invalid">Username must be more than 8 characters.</string>
+    <string name="home">Home</string>
+    <string name="task">Task</string>
+    <string name="wallet">Wallet</string>
+    <string name="title_activity_notification">NotificationActivity</string>
+    <string name="title_activity_profile">ProfileActivity</string>
+    <string name="balance">Balance</string>
+    <string name="claim">Claim</string>
+    <string name="increase">Increase</string>
+    <string name="top_users">Top users</string>
+    <string name="refferal">Refferal</string>
+    <string name="start">Start</string>
 </resources>

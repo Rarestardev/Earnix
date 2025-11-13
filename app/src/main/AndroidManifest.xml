@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".application.EarnixApplication"
         android:allowBackup="true"
@@ -13,19 +15,29 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Earnix">
         <activity
-            android:name=".ui.theme.activities.SignInActivity"
+            android:name=".ui.activities.ProfileActivity"
+            android:exported="false"
+            android:label="@string/title_activity_profile"
+            android:theme="@style/Theme.Earnix" />
+        <activity
+            android:name=".ui.activities.NotificationActivity"
+            android:exported="false"
+            android:label="@string/title_activity_notification"
+            android:theme="@style/Theme.Earnix" />
+        <activity
+            android:name=".ui.activities.SignInActivity"
             android:exported="false"
             android:label="@string/title_activity_sign_in"
             android:theme="@style/Theme.Earnix" />
         <activity
-            android:name=".ui.theme.activities.SignUpActivity"
+            android:name=".ui.activities.SignUpActivity"
             android:exported="false"
             android:label="@string/title_activity_sign_up"
+            android:resizeableActivity="true"
             android:theme="@style/Theme.Earnix" />
         <activity
-            android:name=".ui.theme.activities.SplashActivity"
+            android:name=".ui.activities.SplashActivity"
             android:exported="true"
-            android:label="@string/title_activity_splash"
             android:theme="@style/Theme.Earnix">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -34,9 +46,9 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.theme.activities.MainActivity"
+            android:name=".ui.activities.MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Earnix" />
+            android:theme="@style/Theme.Earnix"/>
     </application>
 
 </manifest>

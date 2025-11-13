@@ -9,7 +9,7 @@ package com.rarestardev.earnix.utilities
  */
 class Constants {
 
-    companion object{
+    companion object {
         const val EARNIX_LOG = "EarnixLog"
     }
 }

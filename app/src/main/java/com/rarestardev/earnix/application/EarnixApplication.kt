@@ -4,11 +4,6 @@ import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
 import android.util.Log
-import androidx.datastore.dataStoreFile
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import com.rarestardev.earnix.data.local.LanguagePreferences
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
 import java.util.Locale
 
 /**
@@ -18,6 +13,7 @@ import java.util.Locale
  * │ GitHub: github.com/Rarestardev             │
  * └────────────────────────────────────────────┘
  */
+
 @Suppress("DEPRECATION")
 class EarnixApplication : Application() {
 
